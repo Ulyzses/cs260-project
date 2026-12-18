@@ -1,0 +1,31 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Sign in with Google and return to the same account"
+description = "A person can sign in with Google, recover from an interruption, and return to the same account, with a session protected surfaces can reuse. The project owner provides authorized Google test access and observes both sign-ins."
+verify = "Sign in with Google in two fresh browser sessions and compare the account identity. Observe pending feedback, then verify recovery after cancellation and a simulated provider failure."
+covers = ["E01-REQ-01","E01-REQ-02","E01-REQ-03","E01-REQ-04","E01-REQ-05","E01-REQ-06"]
+okrs = ["OKR-1"]
+invariants = ["INV-1"]
+context = ["_bmad-output/initiative-thinkerspace/ux-system-thinkerspace/DESIGN.md","_bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#state-patterns","_bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#interaction-and-accessibility","_bmad-output/initiative-thinkerspace/arch-spine-thinkerspace/arch-spine-thinkerspace.md#ad-2--account-scoped-access","_bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#information-architecture","_bmad-output/initiative-thinkerspace/arch-spine-thinkerspace/arch-spine-thinkerspace.md#explicitly-deferred-decisions","_bmad-output/initiative-thinkerspace/prd-thinkerspace/prd-thinkerspace.md#e01-account-access"]
+references = ["design — _bmad-output/initiative-thinkerspace/ux-system-thinkerspace/DESIGN.md","design — _bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#state-patterns","design — _bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#interaction-and-accessibility","architecture — _bmad-output/initiative-thinkerspace/arch-spine-thinkerspace/arch-spine-thinkerspace.md#ad-2--account-scoped-access","design — _bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#information-architecture","architecture — _bmad-output/initiative-thinkerspace/arch-spine-thinkerspace/arch-spine-thinkerspace.md#explicitly-deferred-decisions","PRD — _bmad-output/initiative-thinkerspace/prd-thinkerspace/prd-thinkerspace.md#e01-account-access"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Use the signed-in account on protected surfaces"
+description = "A signed-in user reaches protected surfaces with the Thinkerspace account established by Google sign-in. A signed-out user is prompted to sign in before protected work runs."
+verify = "Use two signed-in accounts and a signed-out browser to exercise a protected read and mutation. Confirm the signed-in operations use distinct account IDs and the signed-out operations are denied."
+covers = ["E01-REQ-07","E01-REQ-08"]
+okrs = ["OKR-1"]
+invariants = ["INV-1"]
+context = ["_bmad-output/initiative-thinkerspace/ux-system-thinkerspace/DESIGN.md","_bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#state-patterns","_bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#interaction-and-accessibility","_bmad-output/initiative-thinkerspace/arch-spine-thinkerspace/arch-spine-thinkerspace.md#ad-2--account-scoped-access"]
+references = ["design — _bmad-output/initiative-thinkerspace/ux-system-thinkerspace/DESIGN.md","design — _bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#state-patterns","design — _bmad-output/initiative-thinkerspace/ux-system-thinkerspace/EXPERIENCE.md#interaction-and-accessibility","architecture — _bmad-output/initiative-thinkerspace/arch-spine-thinkerspace/arch-spine-thinkerspace.md#ad-2--account-scoped-access"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true

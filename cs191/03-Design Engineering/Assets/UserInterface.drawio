@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net" modified="2023-12-02T20:08:51.896Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36 OPR/104.0.0.0" etag="YEv58JV_75Vnebqv1WRZ" version="22.1.5" type="google">
+  <diagram name="Page-1" id="Oheka2iul6nTQhb36t8h">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-1" value="UserInterface" style="shape=folder;fontStyle=1;tabWidth=110;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;labelInHeader=1;container=1;collapsible=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="250" y="295" width="350" height="495" as="geometry" />
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-2" value="" style="html=1;strokeColor=none;resizeWidth=1;resizeHeight=1;fillColor=none;part=1;connectable=0;allowArrows=0;deletable=0;whiteSpace=wrap;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-1">
+          <mxGeometry width="350" height="316.7141399540856" relative="1" as="geometry">
+            <mxPoint y="30" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-6" value="&lt;screen&gt;&#xa;LoginUI" style="swimlane;fontStyle=2;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=0;shadow=0;strokeWidth=1;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-1">
+          <mxGeometry x="20" y="54.99811320754718" width="310" height="105.29694067165663" as="geometry">
+            <mxRectangle x="40" y="100" width="160" height="26" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-7" value="" style="line;html=1;strokeWidth=1;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-6">
+          <mxGeometry y="40" width="310" height="9.916685399736535" as="geometry" />
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-8" value="public createAccount(emailAddress: string): void&#xa;public requestAuthToken(emailAddress: string,&#xa;                                        password: string): void" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-6">
+          <mxGeometry y="49.91668539973654" width="310" height="46.11905660377359" as="geometry" />
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-10" value="&lt;screen&gt;&#xa;ProfileUI" style="swimlane;fontStyle=2;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=0;shadow=0;strokeWidth=1;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-1">
+          <mxGeometry x="20" y="185.00283018867924" width="310" height="114.71498728652898" as="geometry">
+            <mxRectangle x="40" y="100" width="160" height="26" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-11" value="" style="line;html=1;strokeWidth=1;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-10">
+          <mxGeometry y="40" width="310" height="9.916685399736535" as="geometry" />
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-12" value="public getSessionHistory(userID: number): Session[]&#xa;public clearSessionHistory(userID: number): void&#xa;public setDetails(newDetails: string[]): void&#xa;public deleteAccount(userID: number): void" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-10">
+          <mxGeometry y="49.91668539973654" width="310" height="64.79830188679244" as="geometry" />
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-13" value="&lt;screen&gt;&#xa;SessionUI " style="swimlane;fontStyle=2;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=0;shadow=0;strokeWidth=1;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-1">
+          <mxGeometry x="20" y="324.99716981132076" width="310" height="142.7338552110573" as="geometry">
+            <mxRectangle x="40" y="100" width="160" height="26" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-14" value="" style="line;html=1;strokeWidth=1;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-13">
+          <mxGeometry y="40" width="310" height="9.916685399736535" as="geometry" />
+        </mxCell>
+        <mxCell id="ViwLi6dO9ZrU23pAR8r8-15" value="public initiateSession(): void&#xa;public changeAgents(agents: string[]): void&#xa;public sendUserMessage(message: Message): void&#xa;public regenerateResponse(messageID: number): void&#xa;public retrieveMessages(sessionID: number):Messages[]&#xa;public selectBranch(messageID: number): Session" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ViwLi6dO9ZrU23pAR8r8-13">
+          <mxGeometry y="49.91668539973654" width="310" height="92.81716981132075" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

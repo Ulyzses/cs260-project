@@ -1,0 +1,37 @@
+[[epic]]
+id = 1
+slug = "epic-account-access"
+title = "Account access"
+description = "A person can create an account and return to Thinkerspace through Google sign-in. This establishes the identity used for guided panel setup and conversation history."
+covers = ["E01", "CAP-1"]
+okrs = ["OKR-1"]
+
+[[epic]]
+id = 2
+slug = "epic-guided-panel-setup"
+title = "Guided panel setup"
+description = "A signed-in user can complete intake and confirm the Convener's recommended panel or an edited panel drawn from existing advisors. The confirmed panel is available for discussion."
+covers = ["E02", "CAP-2"]
+okrs = ["OKR-1"]
+after = [{ epic = 1, needs = "the signed-in account identity" }]
+
+[[epic]]
+id = 3
+slug = "epic-panel-discussion"
+title = "Panel discussion"
+description = "A user with a confirmed panel receives replies from the advisors' distinct perspectives and can select a latest-turn reply for a focused follow-up, including immediately after reopening."
+covers = ["E03", "CAP-3", "CAP-4"]
+okrs = ["OKR-1"]
+after = [{ epic = 2, needs = "the conversation's intake answers and confirmed panel" }]
+
+[[epic]]
+id = 4
+slug = "epic-conversation-history"
+title = "Conversation history"
+description = "A returning user can reopen their own conversations, read the prior exchange, and send a new message in the same conversation."
+covers = ["E04", "CAP-5"]
+okrs = ["OKR-1"]
+after = [
+  { epic = 1, needs = "the signed-in account identity for conversation ownership" },
+  { epic = 3, needs = "the panel exchange, latest replies, and discussion behavior for resuming the conversation" },
+]

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinkerspace wireframe</title>
+<style>
+  :root { color: #232323; background: #f7f7f5; font: 1rem/1.55 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  button, textarea, select { font: inherit; color: inherit; }
+  h1, h2, p { margin: 0; overflow-wrap: anywhere; }
+  h1 { font-size: 1.75rem; line-height: 1.2; }
+  h2 { font-size: 1.125rem; line-height: 1.35; }
+  a { color: #232323; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, h1:focus {
+    outline: 2px solid #303030;
+    outline-offset: 2px;
+  }
+  button, nav a { min-height: 44px; padding: 8px 12px; border-radius: 4px; }
+  button { border: 1px solid #757575; background: white; cursor: pointer; }
+  button:disabled { opacity: .65; cursor: default; }
+  .primary { background: #303030; color: white; border-color: #303030; }
+  .primary:hover:enabled { background: #454545; }
+  header { border-bottom: 1px solid #757575; background: white; }
+  .bar { max-width: 74rem; margin: auto; padding: 12px 16px; display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: baseline; }
+  .muted { color: #525252; font-size: .875rem; }
+  .shell { max-width: 74rem; margin: auto; padding: 16px; display: grid; gap: 24px; }
+  nav { display: flex; flex-wrap: wrap; align-content: start; }
+  nav a { display: block; text-decoration: none; }
+  nav a[aria-current="true"] { background: #efefec; text-decoration: underline; }
+  main { width: 100%; max-width: 70ch; min-width: 0; }
+  main > *, section > *, form > *, article > * { margin-block-end: 12px; }
+  main > :last-child, article > :last-child, section > :last-child, form > :last-child { margin-block-end: 0; }
+  textarea { display: block; width: 100%; padding: 12px; border: 1px solid #757575; border-radius: 4px; resize: vertical; }
+  label { display: block; font-weight: 600; }
+  fieldset { min-width: 0; padding: 12px; border: 1px solid #757575; border-radius: 4px; margin-inline: 0; }
+  .role { display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 400; }
+  .role input { margin: 0; flex-shrink: 0; }
+  .note, .message { padding: 12px; background: #efefec; border-radius: 4px; }
+  .note { overflow-wrap: anywhere; }
+  .reply, .history-row { padding: 16px; background: white; border: 1px solid #757575; border-radius: 8px; }
+  .history-row a { display: flex; align-items: center; min-height: 44px; }
+  .turn + .turn { margin-top: 24px; }
+  .message p, .reply p { white-space: pre-wrap; }
+  .demo { border-top: 1px solid #757575; padding-top: 12px; margin-top: 24px; }
+  select { min-height: 44px; max-width: 100%; }
+  summary { cursor: pointer; padding: 10px 0; }
+  @media (min-width: 52rem) {
+    .shell { grid-template-columns: 12rem minmax(0, 1fr); gap: 32px; padding: 24px 16px; }
+    nav { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<header><div class="bar"><strong>Thinkerspace</strong><span class="muted">Low-fidelity walkthrough · Sample conversations</span></div></header>
+<div class="shell">
+  <nav aria-label="Workspace">
+    <a href="#history">History</a>
+    <a href="#setup">New conversation</a>
+  </nav>
+  <main id="screen"></main>
+</div>
+<template id="intake">
+  <h1 tabindex="-1">Tell us about your idea</h1>
+  <form id="intake-form">
+    <div><label for="problem">What problem are you trying to solve?</label><textarea id="problem" rows="2" required>Students wait too long to pick up lunch between classes.</textarea></div>
+    <div><label for="customer">Who is your ideal customer?</label><textarea id="customer" rows="2" required>Students with short breaks between classes.</textarea></div>
+    <div><label for="idea">What is your big idea?</label><textarea id="idea" rows="2" required>Campus lunch pickup</textarea></div>
+    <button class="primary">Get panel recommendation</button>
+  </form>
+</template>
+<script>
+  const screen = document.querySelector('#screen');
+  const roles = ['End User', 'Financial Analyst', 'Marketing Specialist', 'Product Manager', 'Technical Engineer', 'UI/UX Designer'];
+  const recommended = ['End User', 'Financial Analyst', 'Product Manager'];
+  const replyCounts = { complete: 3, partial: 2, single: 1, none: 0, pending: 0 };
+  const sampleReplies = {
+    'End User': 'I would try it if I could see my pickup time before ordering. If class runs late, how long will my lunch be held?',
+    'Financial Analyst': 'Estimate how many pickups one stall can handle in a lunch break. That gives you a starting point for the cost per order.',
+    'Marketing Specialist': 'Start with students whose class schedules leave a short lunch break. Ask where they learn about food options on campus.',
+    'Product Manager': 'Pilot one stall and two pickup windows. Track how many orders are collected within the promised window.',
+    'Technical Engineer': 'Start with a fixed slot capacity so order volume stays within what the stall can prepare.',
+    'UI/UX Designer': 'Show the stall name and pickup window in the confirmation. Test whether students can find both while walking between classes.'
+  };
+  const conversations = [{
+    title: 'Campus lunch pickup',
+    confirmedAt: '2026-12-15T04:00:00.000Z',
+    panel: [...recommended],
+    turns: [{ message: 'What should I test before building a campus lunch pickup service?', outcome: 'partial' }]
+  }];
+  let active = 0;
+  let target = null;
+  let draft = '';
+
+  function show(content, focus) {
+    screen.innerHTML = content;
+    if (focus) screen.querySelector('h1').focus();
+  }
+
+  function escapeHtml(value) {
+    const element = document.createElement('span');
+    element.textContent = value;
+    return element.innerHTML;
+  }
+
+  function renderHistory(focus) {
+    const rows = conversations.map((item, index) => `
+      <article class="history-row">
+        <a href="#discussion-${index}">${escapeHtml(item.title)}</a>
+        <div class="muted"><time datetime="${item.confirmedAt}">${new Date(item.confirmedAt).toLocaleDateString()}</time></div>
+      </article>`).join('');
+    show(`<h1 tabindex="-1">Conversation history</h1>${rows}`, focus);
+  }
+
+  function renderSetup(focus) {
+    show(document.querySelector('#intake').innerHTML, focus);
+    screen.querySelector('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const submittedIntake = Object.fromEntries(
+        [...screen.querySelectorAll('textarea')].map((field) => [field.id, field.value])
+      );
+      renderPanel(submittedIntake);
+    });
+  }
+
+  function renderPanel(submittedIntake) {
+    const rows = roles.map((role, index) => `
+      <label class="role"><input type="checkbox" value="${index}" ${recommended.includes(role) ? 'checked' : ''}>${role}</label>`).join('');
+    show(`<h1 tabindex="-1">Review your panel</h1>
+      <p>The Convener recommends three advisors for your idea. To swap an advisor, clear a selection and choose another role.</p>
+      <form id="panel-form">
+        <fieldset><legend>Choose three advisors</legend>${rows}</fieldset>
+        <p id="count" role="status">3 of 3 advisors selected</p>
+        <button class="primary">Confirm panel</button>
+      </form>`, true);
+    const controls = [...screen.querySelectorAll('input')];
+    const selected = () => controls.filter((control) => control.checked);
+    function updateChoices() {
+      const count = selected().length;
+      for (const control of controls) control.disabled = count === 3 && !control.checked;
+      screen.querySelector('#count').textContent = count + ' of 3 advisors selected';
+      screen.querySelector('.primary').disabled = count !== 3;
+    }
+    updateChoices();
+    screen.querySelector('form').addEventListener('change', updateChoices);
+    screen.querySelector('#panel-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (selected().length !== 3) return;
+      conversations.push({
+        title: submittedIntake.idea.trim() || 'New conversation',
+        confirmedAt: new Date().toISOString(),
+        panel: selected().map((control) => roles[Number(control.value)]),
+        turns: []
+      });
+      window.location.hash = 'discussion-' + (conversations.length - 1);
+    });
+  }
+
+  function renderDiscussion(focus) {
+    const conversation = conversations[active];
+    const { panel, turns, title } = conversation;
+    const lastTurn = turns.at(-1);
+    const pending = lastTurn?.outcome === 'pending';
+    const blocks = turns.map((turn, index) => {
+      const responders = turn.outcome === 'partial'
+        ? panel.filter((_, roleIndex) => roleIndex !== 1)
+        : panel.slice(0, replyCounts[turn.outcome]);
+      const latest = index === turns.length - 1;
+      const replies = responders.map((role) => `<article class="reply">
+        <h2>${role}</h2><p>${sampleReplies[role]}</p>
+        ${latest ? `<button type="button" data-target="${roles.indexOf(role)}" aria-label="Follow up on the ${role} reply">Follow up on this reply</button>` : ''}
+      </article>`).join('');
+      const notes = {
+        none: `<div class="note"><p>No advisors could respond this turn.${latest ? ' You can try again.' : ''}</p>${latest ? '<button type="button" id="retry">Retry</button>' : ''}</div>`,
+        pending: `<div class="note"><p>Waiting for advisor replies…</p>${turn.retrying ? '<button type="button" disabled>Retry</button>' : ''}</div>`
+      };
+      let note = notes[turn.outcome] || '';
+      if (responders.length > 0 && responders.length < panel.length) {
+        const missing = panel.filter((role) => !responders.includes(role));
+        note = `<p class="note">${responders.length} of ${panel.length} advisors replied. ${missing.join(' and ')} couldn’t respond this turn.</p>`;
+      }
+      return `<section class="turn" aria-label="Panel turn">
+        <div class="message"><h2>Your message</h2>${turn.target ? `<p class="muted">Following up on ${turn.target}</p>` : ''}<p>${escapeHtml(turn.message)}</p></div>
+        ${replies}${note}
+      </section>`;
+    }).join('');
+
+    show(`<h1 tabindex="-1">${escapeHtml(title)}</h1>
+      <p class="muted">Panel · ${panel.join(' · ')}</p>
+      <div id="turns">${blocks}</div>
+      <p id="turn-status" role="status" class="muted">${pending ? 'Panel turn in progress.' : ''}</p>
+      <form id="composer">
+        ${target ? `<div class="note"><strong>Following up on ${target}</strong><p>${sampleReplies[target]}</p><button type="button" id="clear">Clear reply target</button></div>` : ''}
+        <div><label for="message">Message your panel</label><textarea id="message" rows="3" required ${pending ? 'disabled' : ''}></textarea></div>
+        <button class="primary" ${pending ? 'disabled' : ''}>Send to panel</button>
+      </form>
+      <details class="demo"><summary>Wireframe controls</summary>
+        <label for="outcome">Next simulated response</label>
+        <select id="outcome">
+          <option value="complete">All three reply</option>
+          <option value="partial">Two reply</option>
+          <option value="single">One advisor replies</option>
+          <option value="none">No replies</option>
+        </select>
+      </details>`, focus);
+
+    const message = screen.querySelector('#message');
+    message.value = draft;
+    message.oninput = () => { draft = message.value; };
+    for (const button of screen.querySelectorAll('[data-target]')) {
+      button.onclick = () => {
+        target = roles[Number(button.dataset.target)];
+        renderDiscussion(false);
+        screen.querySelector('#message').focus();
+      };
+    }
+    const clear = screen.querySelector('#clear');
+    if (clear) clear.onclick = () => {
+      target = null;
+      renderDiscussion(false);
+      screen.querySelector('#message').focus();
+    };
+    const retry = screen.querySelector('#retry');
+    if (retry) retry.onclick = () => runTurn(lastTurn, screen.querySelector('#outcome').value, true);
+    screen.querySelector('#composer').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!draft.trim() || pending) return;
+      const turn = { message: draft.trim(), target };
+      turns.push(turn);
+      draft = '';
+      target = null;
+      runTurn(turn, screen.querySelector('#outcome').value, false);
+    });
+  }
+
+  function runTurn(turn, outcome, retrying) {
+    const route = window.location.hash;
+    turn.outcome = 'pending';
+    turn.retrying = retrying;
+    renderDiscussion(false);
+    const progress = screen.querySelector('#turn-status');
+    progress.tabIndex = -1;
+    progress.focus();
+    window.setTimeout(() => {
+      turn.outcome = outcome;
+      if (window.location.hash !== route) return;
+      renderDiscussion(false);
+      const nextControl = screen.querySelector('#retry') || screen.querySelector('#message');
+      nextControl.focus();
+      screen.querySelector('#turn-status').textContent = replyCounts[outcome] + ' of 3 advisors replied.';
+    }, 450);
+  }
+
+  function route(focus = true) {
+    const hash = window.location.hash;
+    const discussion = /^#discussion-(\d+)$/.exec(hash);
+    target = null;
+    draft = '';
+    for (const link of document.querySelectorAll('nav a')) {
+      link.removeAttribute('aria-current');
+      if (link.hash === (hash || '#setup')) link.setAttribute('aria-current', 'true');
+    }
+    if (discussion && conversations[Number(discussion[1])]) {
+      active = Number(discussion[1]);
+      renderDiscussion(focus);
+    } else if (hash === '#history') {
+      renderHistory(focus);
+    } else {
+      renderSetup(focus);
+    }
+  }
+  window.addEventListener('hashchange', () => route());
+  route(false);
+</script>
+</body>
+</html>

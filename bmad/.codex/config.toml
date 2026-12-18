@@ -1,0 +1,23 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+default_permissions = "cs260"
+web_search = "live"
+
+[features]
+memories = false
+
+[permissions.cs260]
+extends = ":workspace"
+
+[permissions.cs260.filesystem]
+"C:/Users/mariu/Documents/University of the Philippines/MS Computer Science/26.1/CS 260/Project" = "deny"
+"C:/Users/mariu/Documents/University of the Philippines/MS Computer Science/26.1/CS 260/Project New/root" = "deny"
+"C:/Users/mariu/Documents/University of the Philippines/MS Computer Science/26.1/CS 260/Project New/openspec" = "deny"
+"C:/Users/mariu/Documents/University of the Philippines/MS Computer Science/26.1/CS 260/Project New/spec-kit" = "deny"
+"C:/Users/mariu/.codex/sessions" = "deny"
+
+[permissions.cs260.network]
+enabled = true
+
+[windows]
+sandbox = "mxc"
